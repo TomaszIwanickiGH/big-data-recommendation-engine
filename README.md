@@ -13,6 +13,7 @@ To run the entire stack (Frontend, Backend, Spark) locally, you only need Docker
 
 ```bash
 docker-compose up --build
+```
 
 The app will be available at http://localhost:3000.
 
