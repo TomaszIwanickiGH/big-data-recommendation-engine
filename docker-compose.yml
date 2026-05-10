@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+    environment:
+      - DATA_PATH=/app/data/Market_Basket_Optimisation.csv
+      # Umiarkowane progi dla Market Basket
+      - MIN_SUPPORT=0.005
+      - MIN_CONFIDENCE=0.2
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
